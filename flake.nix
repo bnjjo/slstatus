@@ -1,6 +1,5 @@
 {
-  description = "slstatus dev shell";
-
+  description = "slstatus";
   inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
   outputs = {
@@ -9,10 +8,16 @@
   }: let
     pkgs = nixpkgs.legacyPackages.x86_64-linux;
   in {
-    devShells.x86_64-linux.default = pkgs.mkShell {
+    packages.x86_64-linux.default = pkgs.stdenv.mkDerivation {
+      pname = "slstatus";
+      version = "1.1";
+      src = ./.;
       buildInputs = with pkgs; [
         libx11
       ];
+      installPhase = ''
+        make PREFIX=$out install
+      '';
     };
   };
 }
