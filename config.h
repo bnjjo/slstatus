@@ -16,12 +16,14 @@ static const struct arg args[] = {
 	{ run_command, "%s",    "echo ' | '" },
 	{ cpu_perc, " %s%%",           NULL },
 	{ run_command, "%s",    "echo ' | '" },
-	{ ram_used, "RAM: %s",          NULL },
+	{ ram_used, "🐏 %s",            NULL },
 	{ ram_total,"/%s",              NULL },
 	{ run_command, "%s",    "echo ' | '" },
     { run_command, "󰕾 %s%%", "wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print $2*100}'" },
 	{ run_command, "%s",    "echo ' | '" },
-	{ datetime, " %s ",            "%T" },
+	{ datetime, " %s",         "%d. %a" },
+	{ run_command, "%s",    "echo ' | '" },
+	{ datetime, " %s ",         "%H:%M" },
 };
 
 /*
